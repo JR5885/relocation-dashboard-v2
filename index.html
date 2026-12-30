@@ -256,7 +256,7 @@
         <li><b>身分與活動：</b>請 agent 確認入境事由，以及團建期間能否遠端工作。</li>
         <li><b>證件正本：</b>大使館階段若需要護照正本，先確認人在泰國時怎麼送件。</li>
         <li><b>入境簽證：</b>確認 permit 下發後，能否從泰國直接辦理入境 SG、ML、Dubai。</li>
-        <li><b>費用：</b>機票由公司另編預算，住宿由員工自付，見「預算」頁。</li>
+        <li><b>費用：</b>機票與團建由公司另編預算，住宿由員工自付，見「預算」頁。</li>
       </ul>
     </div>
   </section>
@@ -296,14 +296,14 @@
       <h2>泰國過渡預算（另外編列）</h2>
       <p class="sub" id="thaiCostSub"></p>
       <div class="table-scroll"><table class="roster-table num-table">
-        <thead><tr><th>目的地</th><th>過渡人數</th><th>預估總週數</th><th>機票（公司付）</th><th>住宿（員工自付）</th></tr></thead>
+        <thead><tr><th>目的地</th><th>過渡人數</th><th>預估總週數</th><th>機票（公司付）</th><th>團建（公司付）</th><th>公司合計</th><th>住宿（員工自付）</th></tr></thead>
         <tbody id="thaiCostTable"></tbody>
       </table></div>
       <div class="table-scroll"><table class="roster-table num-table">
         <thead><tr><th>目前工簽階段</th><th>過渡人數</th><th>預估停留</th><th>每人自付住宿</th></tr></thead>
         <tbody id="thaiWeekTable"></tbody>
       </table></div>
-      <p class="note">週數為依工簽階段的預估，會隨看板更新。機票只含北京、上海、杭州飛曼谷單程，不含曼谷飛往目的地；團建活動費尚未提供，未列入。</p>
+      <p class="note">週數為依工簽階段的預估，會隨看板更新。機票只含北京、上海、杭州飛曼谷單程。</p>
     </div>
     <div class="panel-card">
       <h2>現有預算與實際支出</h2>
@@ -496,19 +496,19 @@
       return `<div class="ceo-item"><span>前往 ${LABEL[k]}</span><strong>${t}<small>人去泰國</small></strong><span>${LABEL[k]} 共 ${all} 人，過渡占 ${pct(t,all)}</span></div>`;
     }).join("");
     const c = thaiCost(rows);
-    $("ceoNote").textContent = `其餘 ${n - th} 人已有 work permit，直飛目的地。泰國過渡需另編公司預算 ${usd(c.flight)}（飛曼谷機票）；住宿預估 ${usd(c.hotel)}，由員工自付。`;
+    $("ceoNote").textContent = `其餘 ${n - th} 人已有 work permit，直飛目的地。泰國過渡需另編公司預算 ${usd(c.company)}（飛曼谷機票 ${usd(c.flight)}、團建 ${usd(c.team)}）；住宿預估 ${usd(c.hotel)}，由員工自付。`;
   }
 
   // 泰國過渡費用（USD）；停留週數依工簽階段預估
-  const FLIGHT = 200, HOTEL_WEEK = 250, STAY_WEEKS = [6,4,2,1,1];
+  const FLIGHT = 200, TEAM = 300, HOTEL_WEEK = 250, STAY_WEEKS = [6,4,2,1,1];
   function thaiCost(list){
     const g = list.filter(r => r.route === "thailand"), weeks = g.reduce((a,r) => a + STAY_WEEKS[r.stage], 0);
-    return {people:g.length, weeks, flight:g.length * FLIGHT, hotel:weeks * HOTEL_WEEK};
+    return {people:g.length, weeks, flight:g.length * FLIGHT, team:g.length * TEAM, company:g.length * (FLIGHT + TEAM), hotel:weeks * HOTEL_WEEK};
   }
   function renderThaiCost(){
-    const line = (name,c,cls) => `<tr class="${cls}"><td>${name}</td><td>${c.people}</td><td>${c.weeks}</td><td>${usd(c.flight)}</td><td>${usd(c.hotel)}</td></tr>`;
+    const line = (name,c,cls) => `<tr class="${cls}"><td>${name}</td><td>${c.people}</td><td>${c.weeks}</td><td>${usd(c.flight)}</td><td>${usd(c.team)}</td><td>${usd(c.company)}</td><td>${usd(c.hotel)}</td></tr>`;
     const all = thaiCost(rows);
-    $("thaiCostSub").textContent = `公司負擔機票 ${usd(all.flight)}（每人 ${usd(FLIGHT)}），不在現有預算內。住宿每人每週 ${usd(HOTEL_WEEK)}，由員工自付。`;
+    $("thaiCostSub").textContent = `公司負擔 ${usd(all.company)}：機票 ${usd(all.flight)}（每人 ${usd(FLIGHT)}）、團建 ${usd(all.team)}（每人 ${usd(TEAM)}），不在現有預算內。住宿每人每週 ${usd(HOTEL_WEEK)}，由員工自付。`;
     $("thaiCostTable").innerHTML = REGIONS.map(k => line(LABEL[k], thaiCost(rows.filter(r => r.region === k)), "")).join("") + line("合計", all, "total");
     $("thaiWeekTable").innerHTML = STAGES.slice(0,4).map((name,i) => `<tr><td>${name}</td><td>${count(r => r.route === "thailand" && r.stage === i)}</td><td>${STAY_WEEKS[i]} 週</td><td>${usd(STAY_WEEKS[i] * HOTEL_WEEK)}</td></tr>`).join("");
   }
