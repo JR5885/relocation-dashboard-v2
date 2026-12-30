@@ -278,7 +278,7 @@
     <div class="panel-card">
       <h2>8/31 路線判定</h2>
       <ul class="checks">
-        <li>已核發 permit：8/31 前直飛目的地。</li>
+        <li>已核發 permit：8/31 前直飛目的地，計入「已入境」。</li>
         <li>未核發 permit：8/31 前飛泰國，由 PMO 追蹤到入境為止。</li>
         <li>原定去泰國、但提前拿到 permit：在看板按「編輯」，把路線改成直飛。</li>
       </ul>
@@ -447,10 +447,16 @@
     return list;
   }
 
+  // 直飛且已有 permit 的人一律計入已入境
+  function countDirectAsEntered(list){
+    list.forEach(r => { if(r.route === "direct" && r.stage >= PERMIT) r.stage = 4; });
+    return list;
+  }
+
   function loadData(){
     try{
       const saved = JSON.parse(localStorage.getItem(STORE_KEY));
-      if(Array.isArray(saved) && saved.length){ rows = saved; renderAll(); $("syncTime").textContent = "顯示這台瀏覽器儲存的版本"; return; }
+      if(Array.isArray(saved) && saved.length){ rows = countDirectAsEntered(saved); renderAll(); $("syncTime").textContent = "顯示這台瀏覽器儲存的版本"; return; }
     }catch(e){ /* 儲存內容損壞時改讀試算表 */ }
     fetchSheet();
   }
@@ -461,7 +467,7 @@
     Papa.parse(CSV_URL, {
       download:true, header:true, skipEmptyLines:true, transformHeader:h => h.replace(/^\uFEFF/,"").trim(),
       complete:res => {
-        const list = applyPlan(res.data || []);
+        const list = countDirectAsEntered(applyPlan(res.data || []));
         if(!list.length){ fail(); return; }
         rows = list; renderAll();
         $("syncTime").textContent = "試算表同步：" + new Date().toLocaleString("zh-TW");
@@ -485,7 +491,7 @@
     $("kpiDirect").innerHTML = (n - th) + "<small>人 · " + pct(n - th, n) + "</small>";
     $("kpiThai").innerHTML = th + "<small>人 · " + pct(th, n) + "</small>";
     $("kpiPermit").innerHTML = pm + "<small>/ " + n + "</small>";
-    $("kpiPermitFoot").textContent = "還有 " + (n - pm) + " 人辦理中";
+    $("kpiPermitFoot").textContent = "已入境 " + count(r => r.stage === 4) + " 人 · 辦理中 " + (n - pm) + " 人";
   }
 
   function renderCeo(){
@@ -551,7 +557,7 @@
     $("assignNotes").innerHTML = [
       `<li><b>改派目的地 ${moved.length} 人：</b>${moved.length ? moved.map(r => `${esc(r.id)}（${LABEL[r.from]} → ${LABEL[r.region]}）`).join("、") : "無"}</li>`,
       "<li><b>直飛名單：</b>各目的地依編號由前往後取，直到達到規劃人數。</li>",
-      "<li><b>工簽階段：</b>直飛的人列為已核發；其他人沿用試算表狀態，最高列到大使館。</li>",
+      "<li><b>工簽階段：</b>直飛的人計入已入境；其他人沿用試算表狀態，最高列到大使館。</li>",
       "<li><b>Agent：</b>兩間輪流分派，名稱暫用 A、B。</li>"
     ].join("");
   }
@@ -636,8 +642,8 @@
     if(act.dataset.act === "edit"){ openEdit(r); return; }
     const next = r.stage + (act.dataset.act === "next" ? 1 : -1);
     if(next < 0 || next > 4) return;
-    // 直飛的前提是已有 permit；退回前面階段就改走泰國
-    if(next < PERMIT) r.route = "thailand";
+    // 直飛的人都在已入境；退回前面階段就改走泰國
+    if(next < 4) r.route = "thailand";
     r.stage = next; save(); renderAll();
   });
 
@@ -648,7 +654,7 @@
     if(route === "direct" && stage < PERMIT){ $("editError").textContent = "還沒拿到 work permit，不能選直飛。"; return; }
     Object.assign(r, {name:$("editName").value.trim(), region:$("editRegion").value, agent:$("editAgent").value, stage, route,
       spent:parseFloat($("editSpent").value)||0, alloc:parseFloat($("editAlloc").value)||0, arrival:$("editArrival").value.trim()});
-    save(); closeEdit(); renderAll();
+    countDirectAsEntered(rows); save(); closeEdit(); renderAll();
   });
   $("cancelEdit").addEventListener("click", closeEdit);
   document.addEventListener("keydown", e => { if(e.key === "Escape") closeEdit(); });
