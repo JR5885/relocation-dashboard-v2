@@ -104,470 +104,521 @@
   .btn-save{background:var(--accent);color:var(--accent-text-on);border:0!important;}
 
   .foot-note{margin-top:40px;padding-top:16px;border-top:1px solid var(--border-soft);font-size:12px;color:var(--text-faint);display:flex;justify-content:space-between;}
+
+  /* Relocation plan v3 */
+  :root{color-scheme:dark;--direct:#3987e5;--thai:#d95926;}
+  .deadline{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;font-size:12px;color:var(--text-muted);}
+  .deadline strong{font-family:"Big Shoulders Display",sans-serif;font-size:36px;line-height:1.1;color:var(--accent-strong);}
+  .panel-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px;min-width:0;}
+  .panel-card h2{font-size:21px;margin-bottom:6px;}
+  .sub,.note{font-size:13.5px;line-height:1.6;color:var(--text-muted);margin:0 0 12px;}
+  .note{font-size:12.5px;margin:12px 0 0;}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .legend{display:flex;gap:18px;font-size:13px;color:var(--text-muted);margin:8px 0 14px;}
+  .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;}
+  .sw.direct,.seg.direct{background:var(--direct);} .sw.thai,.seg.thai{background:var(--thai);}
+  .split-row{display:grid;grid-template-columns:90px 1fr 150px;gap:12px;align-items:center;margin-bottom:12px;font-size:14px;font-weight:600;}
+  .split-name small{display:block;font-weight:400;color:var(--text-muted);}
+  .split-val{font-size:13px;font-weight:400;color:var(--text-muted);}
+  .split-fill{display:flex;gap:2px;height:22px;}
+  .seg:last-child{border-radius:0 4px 4px 0;}
+  .table-scroll{overflow-x:auto;}
+  .roster-table td{white-space:nowrap;}
+  .num-table th:not(:first-child),.num-table td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;}
+  .roster-table .total td{font-weight:700;border-bottom:0;}
+  .flow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0;margin:0 0 14px;}
+  .flow li{background:var(--surface-raised);border-radius:9px;padding:14px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--text-muted);}
+  .flow strong{font-size:15px;color:var(--text);} .flow .step{color:var(--accent-strong);font-weight:700;}
+  .fork{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .fork-item{border:1px solid var(--border);border-radius:9px;padding:14px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--text-muted);}
+  .fork-item strong{color:var(--text);font-size:14px;}
+  .fork-item.direct{border-color:var(--direct);} .fork-item.thai{border-color:var(--thai);}
+  .checks{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.75;color:var(--text-muted);} .checks b{color:var(--text);}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;}
+  .ghost{background:var(--surface);border:1px solid var(--border);color:var(--text-muted);padding:6px 12px;border-radius:6px;font-size:12px;}
+  .column{min-width:270px;max-width:270px;} .column-body{max-height:640px;overflow-y:auto;}
+  .column-title{text-transform:none;font-size:13px;} .column-count{margin:0;color:var(--text-muted);}
+  .card{border-left:1px solid var(--border-soft);box-shadow:none;}
+  .card-id{font-size:12px;font-weight:700;color:var(--text-muted);} .card-actions button:disabled{opacity:.35;cursor:default;}
+  .route-chip{white-space:nowrap;} .moved{margin-left:6px;color:var(--text-muted);}
+  .chart-container{position:relative;height:300px;margin-bottom:12px;}
+  .modal-card{max-height:92vh;overflow-y:auto;} .modal-btns button{color:var(--text);background:var(--surface-raised);} .modal-btns .btn-save{color:var(--accent-text-on);background:var(--accent);}
+  .form-error{color:var(--red);font-size:13px;margin:0;}
+  .foot-note{gap:16px;flex-wrap:wrap;color:var(--text-muted);} .kpi-label{color:var(--text-muted);text-transform:none;letter-spacing:0;font-size:13px;} .kpi-value small{margin-left:5px;}
+  button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px;}
+  @media (max-width:820px){.two-col,.fork{grid-template-columns:1fr;} .flow{grid-template-columns:1fr 1fr;} .split-row{grid-template-columns:64px 1fr;} .split-val{grid-column:2;margin-top:-8px;} .wrap{padding:20px 14px 48px;}}
 </style>
 </head>
 <body>
-
 <div class="wrap">
   <div class="masthead">
     <div>
-      <p class="brand-eyebrow">Tech-PMO Governance & SDLC Execution Engine</p>
-      <h1 class="brand-title">Relocation Blitz — SG · ML · UAE</h1>
-      <p class="brand-sub">Multi-jurisdictional resource governance engine enforcing rigorous Stage-Gate control across <b>BACKLOG（待辦/初始清單） ➔ DEVELOPMENT（開發/審批中） ➔ TEST（測試/背景審查中） ➔ PUBLISH（已發布/成功入境）</b> lifecycle. Integrated with real-time Google Spreadsheet telemetry & financial variance tracking.</p>
+      <p class="brand-eyebrow">Tech-PMO Governance Command Center</p>
+      <h1 class="brand-title">Relocation Blitz — SG · ML · Dubai</h1>
+      <p class="brand-sub">122 人須在 <b>8/31 前離開中國大陸</b>。已拿到 work permit 的人直飛目的地；還沒拿到的人先到泰國團建，等 permit 下發後再入境。</p>
     </div>
+    <div class="deadline"><span>離境期限</span><strong>08/31</strong><span>工簽辦理 6–8 週</span></div>
   </div>
 
   <div class="kpi-row">
-    <div class="kpi-tile"><div class="kpi-label">Total Scope (Headcount)</div><div class="kpi-value" id="kpiCount">0<small>pax</small></div><div class="kpi-foot">Live Google Sheets Sync</div></div>
-    <div class="kpi-tile"><div class="kpi-label">Lifecycle Velocity</div><div class="kpi-value">75<small>%</small></div><div class="kpi-foot">Weighted SDLC completion</div></div>
-    <div class="kpi-tile"><div class="kpi-label">Budget Burn & Variance</div><div class="kpi-value" id="kpiSpent" style="font-size:24px;">Loading...</div><div class="kpi-foot">Cost control active</div></div>
-    <div class="kpi-tile" style="border-color:var(--green);"><div class="kpi-label">Governance Status</div><div class="kpi-value" style="font-size:24px;color:var(--green);">Compliant</div><div class="kpi-foot">State machine online</div></div>
-  </div>
-
-  <div class="progress-shell">
-    <div class="progress-top">
-      <strong>SDLC Stage-Gate Pipeline Progress</strong>
-      <span>Data-driven Telemetry & State Control</span>
-    </div>
-    <div class="bar-track"><div class="bar-fill"></div></div>
+    <div class="kpi-tile"><div class="kpi-label">總人數</div><div class="kpi-value" id="kpiCount">–</div><div class="kpi-foot" id="kpiCountFoot">讀取試算表中</div></div>
+    <div class="kpi-tile"><div class="kpi-label">直飛目的地</div><div class="kpi-value" id="kpiDirect">–</div><div class="kpi-foot">8/31 前已有 work permit</div></div>
+    <div class="kpi-tile"><div class="kpi-label">泰國過渡</div><div class="kpi-value" id="kpiThai">–</div><div class="kpi-foot">8/31 前先赴泰國等工簽</div></div>
+    <div class="kpi-tile"><div class="kpi-label">Permit 核發進度</div><div class="kpi-value" id="kpiPermit">–</div><div class="kpi-foot" id="kpiPermitFoot"></div></div>
   </div>
 
   <div class="tabbar" role="tablist">
-    <button class="tabbtn active" data-tab="board">🗂️ SDLC Kanban Board</button>
-    <button class="tabbtn" data-tab="matrix">🏗️ PMO Competency Matrix</button>
-    <button class="tabbtn" data-tab="analytics">📊 Live Analytics</button>
-    <button class="tabbtn" data-tab="roster">👥 Stakeholder Audit Roster</button>
+    <button class="tabbtn active" data-tab="overview">總覽</button>
+    <button class="tabbtn" data-tab="board">工簽看板</button>
+    <button class="tabbtn" data-tab="thailand">泰國過渡</button>
+    <button class="tabbtn" data-tab="rules">治理規則</button>
+    <button class="tabbtn" data-tab="analytics">預算</button>
+    <button class="tabbtn" data-tab="roster">人員名單</button>
   </div>
 
-  <!-- TAB 1: KANBAN -->
-  <section class="tabpanel active" id="panel-board">
+  <section class="tabpanel active" id="panel-overview">
+    <div class="panel-card">
+      <h2>目的地與路線</h2>
+      <div class="legend"><span><i class="sw direct"></i>直飛目的地</span><span><i class="sw thai"></i>泰國過渡</span></div>
+      <div id="splitBars"></div>
+      <div class="table-scroll"><table class="roster-table num-table">
+        <thead><tr><th>目的地</th><th>人數</th><th>占比</th><th>直飛</th><th>泰國過渡</th><th>泰國占比</th><th>規劃泰國占比</th></tr></thead>
+        <tbody id="splitTable"></tbody>
+      </table></div>
+      <p class="note">人數取整數，所以占比與規劃值會有小數差異。Dubai 取 25 人，讓三地合計剛好 122 人。</p>
+    </div>
+
+    <div class="panel-card">
+      <h2>工簽辦理流程</h2>
+      <p class="sub">兩間 agent 走同一套流程，從送件到拿到 work permit 共 6–8 週。</p>
+      <ol class="flow" id="flow"></ol>
+      <div class="fork">
+        <div class="fork-item direct"><strong>8/31 前拿到 permit</strong><span>中國大陸 → SG / ML / Dubai</span></div>
+        <div class="fork-item thai"><strong>8/31 前沒拿到 permit</strong><span>中國大陸 → 泰國團建 → permit 下發 → SG / ML / Dubai</span></div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel-card">
+        <h2>送件日對照</h2>
+        <p class="sub">7/6 前送件，走滿 8 週也趕得上 8/31；7/20 後送件，最快 6 週也趕不上。</p>
+        <div class="table-scroll"><table class="roster-table">
+          <thead><tr><th>送件日</th><th>最快 6 週</th><th>最慢 8 週</th><th>路線安排</th></tr></thead>
+          <tbody id="dateTable"></tbody>
+        </table></div>
+      </div>
+      <div class="panel-card">
+        <h2>Agent 分工</h2>
+        <p class="sub">目前先依目的地平均分給兩間，實際名單以委任結果為準。</p>
+        <div class="table-scroll"><table class="roster-table num-table">
+          <thead><tr><th>Agent</th><th>SG</th><th>ML</th><th>Dubai</th><th>合計</th><th>已核發</th></tr></thead>
+          <tbody id="agentTable"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tabpanel" id="panel-board">
     <div class="board-controls">
-      <div class="region-filter" id="regionFilter">
-        <button data-region="All" class="active">All Regions</button>
-        <button data-region="SG">SG</button>
-        <button data-region="ML">ML</button>
-        <button data-region="UAE">UAE</button>
+      <div class="filters">
+        <div class="region-filter" data-filter="region"></div>
+        <div class="region-filter" data-filter="agent"></div>
+        <div class="region-filter" data-filter="route"></div>
       </div>
-      <div>
-        <button onclick="resetToSheet()" style="background:var(--surface);border:1px solid var(--border);color:var(--text-muted);padding:6px 12px;border-radius:6px;font-size:12px;">重設回試算表原始狀態</button>
-      </div>
+      <button class="ghost" id="resetBtn">重設回試算表狀態</button>
     </div>
-    <div class="board" id="dynamicBoard">
-      <p style="color:var(--text-muted); padding:20px;">正在讀取專案治理資料...</p>
+    <div class="board" id="dynamicBoard"></div>
+  </section>
+
+  <section class="tabpanel" id="panel-thailand">
+    <div class="panel-card">
+      <h2>泰國過渡進度</h2>
+      <p class="sub">8/31 前全員抵達泰國。permit 核發後，由泰國直接飛往目的地，不再回中國大陸。</p>
+      <div class="table-scroll"><table class="roster-table num-table">
+        <thead><tr><th>目的地</th><th>過渡人數</th><th>繳交文件</th><th>雙學歷認證</th><th>大使館</th><th>Permit 已核發，待飛</th><th>已入境</th></tr></thead>
+        <tbody id="thaiTable"></tbody>
+      </table></div>
+    </div>
+    <div class="panel-card">
+      <h2>出發前要確認</h2>
+      <ul class="checks">
+        <li><b>停留天數：</b>依每人護照確認泰國可停留多久，是否涵蓋到 permit 下發。8/31 才送件的人，最晚要等到 10/26。</li>
+        <li><b>身分與活動：</b>請 agent 確認入境事由，以及團建期間能否遠端工作。</li>
+        <li><b>證件正本：</b>大使館階段若需要護照正本，先確認人在泰國時怎麼送件。</li>
+        <li><b>入境簽證：</b>確認 permit 下發後，能否從泰國直接辦理入境 SG、ML、Dubai。</li>
+        <li><b>費用：</b>試算表沒有泰國機票、住宿與團建的欄位，需另列預算。</li>
+      </ul>
     </div>
   </section>
 
-  <!-- TAB 2: MATRIX -->
-  <section class="tabpanel" id="panel-matrix">
-    <div class="section-heading" style="margin-bottom:14px;">
-      <h2>PMO Core Governance Framework</h2>
-      <p style="color:var(--text-muted);font-size:13.5px;">Structured multi-jurisdictional delivery model aligned with enterprise PMO standards.</p>
+  <section class="tabpanel" id="panel-rules">
+    <div class="panel-card">
+      <h2>階段關卡</h2>
+      <div class="table-scroll"><table class="roster-table">
+        <thead><tr><th>階段</th><th>進入下一階段的條件</th><th>負責</th></tr></thead>
+        <tbody>
+          <tr><td>1 繳交文件</td><td>個人文件齊全，agent 確認收件</td><td>員工、HR</td></tr>
+          <tr><td>2 雙學歷認證</td><td>兩份學歷認證都完成</td><td>Agent</td></tr>
+          <tr><td>3 大使館</td><td>大使館審核通過</td><td>Agent</td></tr>
+          <tr><td>4 Work permit 已核發</td><td>核對 permit 資料，訂好飛往目的地的機票</td><td>HR、PMO</td></tr>
+          <tr><td>5 已入境</td><td>抵達 SG、ML 或 Dubai，結案</td><td>PMO</td></tr>
+        </tbody>
+      </table></div>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;">
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;">
-        <h3>Cross-Region Resource Orchestration</h3>
-        <div class="comp-metric">122 Resources · 3 Jurisdictions</div>
-        <p style="font-size:13px;color:var(--text-muted);">Managing complex dependencies across Singapore, Malaysia, and UAE with zero-defect execution.</p>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;">
-        <h3>Financial Governance & Cost Control</h3>
-        <div class="comp-metric">Variance Analysis Enabled</div>
-        <p style="font-size:13px;color:var(--text-muted);">Real-time tracking of budget burn against baseline allocations to prevent cost overruns.</p>
-      </div>
+    <div class="panel-card">
+      <h2>8/31 路線判定</h2>
+      <ul class="checks">
+        <li>已核發 permit：8/31 前直飛目的地。</li>
+        <li>未核發 permit：8/31 前飛泰國，由 PMO 追蹤到入境為止。</li>
+        <li>原定去泰國、但提前拿到 permit：在看板按「編輯」，把路線改成直飛。</li>
+      </ul>
+    </div>
+    <div class="panel-card">
+      <h2>名單分派說明</h2>
+      <p class="sub">規劃比例只有總數，沒有指定個人。下列分派是系統依編號排出的示意，請 HR 與 agent 確認後更新。</p>
+      <ul class="checks" id="assignNotes"></ul>
+      <p class="note">在 Google 試算表加上 <code>Destination</code>（SG / ML / UAE）、<code>Agent</code>（A / B）、<code>VisaStage</code>（1–5）、<code>Route</code>（direct / thailand）欄位並填值，頁面就會改用實際資料。更新後按看板上的「重設回試算表狀態」。</p>
     </div>
   </section>
 
-  <!-- TAB 3: LIVE ANALYTICS -->
   <section class="tabpanel" id="panel-analytics">
-    <div class="section-heading" style="margin-bottom:14px;">
-      <h2>Executive Telemetry & Live Analytics</h2>
-      <p style="color:var(--text-muted);font-size:13.5px;"></p>
-    </div>
-    <div class="analytics-grid">
-      <div class="analytics-card">
-        <h3>Headcount Distribution by Region</h3>
-        <div class="chart-container"><canvas id="headcountPieChart"></canvas></div>
-      </div>
-      <div class="analytics-card">
-        <h3>Financial Allocation vs Actual Spend</h3>
-        <div class="chart-container"><canvas id="budgetBarChart"></canvas></div>
-      </div>
+    <div class="panel-card">
+      <h2>各目的地預算與實際支出</h2>
+      <p class="sub" id="budgetSub"></p>
+      <div class="chart-container"><canvas id="budgetBarChart" role="img" aria-label="各目的地預算與實際支出長條圖"></canvas></div>
+      <div class="table-scroll"><table class="roster-table num-table">
+        <thead><tr><th>目的地</th><th>預算</th><th>已支出</th><th>使用率</th></tr></thead>
+        <tbody id="budgetTable"></tbody>
+      </table></div>
+      <p class="note">金額來自試算表，單位 USD，不含泰國過渡費用。改派目的地的人仍沿用原本的預算。</p>
     </div>
   </section>
 
-  <!-- TAB 4: ROSTER -->
   <section class="tabpanel" id="panel-roster">
-    <div class="section-heading" style="margin-bottom:14px;">
-      <h2>Stakeholder & Resource Audit Roster</h2>
-      <p style="color:var(--text-muted);font-size:13.5px;">Comprehensive audit trail mapping all resources across SDLC lifecycle phases.</p>
-    </div>
-    <div class="board-controls" style="margin-top:12px;">
-      <div class="region-filter" id="rosterRegionFilter">
-        <button data-reg="All" class="active">All regions</button>
-        <button data-reg="SG">SG</button>
-        <button data-reg="ML">ML</button>
-        <button data-reg="UAE">UAE</button>
+    <div class="board-controls">
+      <div class="filters">
+        <div class="region-filter" data-filter="region"></div>
+        <div class="region-filter" data-filter="agent"></div>
+        <div class="region-filter" data-filter="route"></div>
       </div>
-      <div class="region-filter" id="rosterStatusFilter">
-        <button data-stat="All" class="active">All SDLC Phases</button>
-        <button data-stat="BACKLOG（待辦/初始清單）">BACKLOG（待辦/初始清單）</button>
-        <button data-stat="DEVELOPMENT（開發/審批中）">DEVELOPMENT（開發/審批中）</button>
-        <button data-stat="TEST（測試/背景審查中）">TEST（測試/背景審查中）</button>
-        <button data-stat="PUBLISH（已發布/成功入境）">PUBLISH（已發布/成功入境）</button>
-      </div>
+      <input type="text" class="search-box" id="rosterSearch" placeholder="搜尋姓名或編號" aria-label="搜尋姓名或編號">
     </div>
-    <input type="text" class="search-box" id="rosterSearch" placeholder="Search name or ID...">
-    <div id="rosterContent"></div>
+    <div class="roster-section">
+      <p class="sub" id="rosterCount"></p>
+      <div class="table-scroll"><table class="roster-table">
+        <thead><tr><th>編號</th><th>姓名</th><th>目的地</th><th>Agent</th><th>工簽階段</th><th>8/31 路線</th><th>原定到任日</th><th>支出 / 預算</th><th></th></tr></thead>
+        <tbody id="rosterBody"></tbody>
+      </table></div>
+    </div>
   </section>
 
   <div class="foot-note">
-    <span>Tech-PMO Governance 2.0 · Data-Driven Execution Engine</span>
-    <span id="syncTime">Google Sheets Auto-Synced</span>
+    <span>個人分派為示意，待 HR 與 agent 確認</span>
+    <span id="syncTime"></span>
   </div>
 </div>
 
-<!-- EDIT MODAL -->
 <div class="modal-overlay" id="editModal">
-  <div class="modal-card">
-    <h3>PMO Change Control: Edit Resource State</h3>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="editHeading">
+    <h3 id="editHeading">編輯人員</h3>
     <input type="hidden" id="editId">
-    <div class="form-group">
-      <label>資源姓名 (Resource Name)</label>
-      <input type="text" id="editName">
-    </div>
-    <div class="form-group">
-      <label>區域 (Jurisdiction / Region)</label>
-      <select id="editRegion">
-        <option value="SG">SG</option>
-        <option value="ML">ML</option>
-        <option value="UAE">UAE</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label>SDLC 治理階段 (Stage Gate)</label>
-      <select id="editStatus">
-        <option value="BACKLOG（待辦/初始清單）">BACKLOG（待辦/初始清單）</option>
-        <option value="DEVELOPMENT（開發/審批中）">DEVELOPMENT（開發/審批中）</option>
-        <option value="TEST（測試/背景審查中）">TEST（測試/背景審查中）</option>
-        <option value="PUBLISH（已發布/成功入境）">PUBLISH（已發布/成功入境）</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label>已花費金額 ($ Actual Spend)</label>
-      <input type="number" id="editSpent">
-    </div>
-    <div class="form-group">
-      <label>預算配置 ($ Budget Allocation)</label>
-      <input type="number" id="editAlloc">
-    </div>
-    <div class="form-group">
-      <label>目標交付日 (Target Delivery Date)</label>
-      <input type="text" id="editArrival">
-    </div>
-    <div class="modal-btns">
-      <button onclick="closeModal()">取消</button>
-      <button class="btn-save" onclick="saveModal()">確認更新 (Commit)</button>
-    </div>
+    <div class="form-group"><label for="editName">姓名</label><input type="text" id="editName"></div>
+    <div class="form-group"><label for="editRegion">目的地</label><select id="editRegion"><option value="SG">SG</option><option value="ML">ML</option><option value="UAE">Dubai</option></select></div>
+    <div class="form-group"><label for="editAgent">Agent</label><select id="editAgent"><option value="A">Agent A</option><option value="B">Agent B</option></select></div>
+    <div class="form-group"><label for="editStage">工簽階段</label><select id="editStage"></select></div>
+    <div class="form-group"><label for="editRoute">8/31 路線</label><select id="editRoute"><option value="direct">直飛目的地</option><option value="thailand">泰國過渡</option></select></div>
+    <div class="form-group"><label for="editSpent">已支出（USD）</label><input type="number" id="editSpent"></div>
+    <div class="form-group"><label for="editAlloc">預算（USD）</label><input type="number" id="editAlloc"></div>
+    <div class="form-group"><label for="editArrival">原定到任日</label><input type="text" id="editArrival"></div>
+    <p class="form-error" id="editError" role="alert"></p>
+    <div class="modal-btns"><button id="cancelEdit">取消</button><button class="btn-save" id="saveEdit">儲存</button></div>
   </div>
 </div>
 
 <script>
 (function(){
-  const gsheetCsvUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQUem3z16ko71Gyz_80gTFiw7C_O9UkoBcJP8nAWabx1ikg23ujAUlEwyVTr4s-rguZ1DKbuDVkZB8c/pub?output=csv";
-  
-  // 標準 PMO SDLC 階段 Wording 精確對齊
-  const STAGE_ORDER = [
-    "BACKLOG（待辦/初始清單）",
-    "DEVELOPMENT（開發/審批中）",
-    "TEST（測試/背景審查中）",
-    "PUBLISH（已發布/成功入境）"
-  ];
+  const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQUem3z16ko71Gyz_80gTFiw7C_O9UkoBcJP8nAWabx1ikg23ujAUlEwyVTr4s-rguZ1DKbuDVkZB8c/pub?output=csv";
+  const STORE_KEY = "pmo_relocation_plan_v3";
+  const REGIONS = ["SG","ML","UAE"];
+  const LABEL = {SG:"SG", ML:"ML", UAE:"Dubai"};
+  // 規劃參數：目的地占比、8/31 前可拿到 permit 的占比
+  const SHARE = {SG:0.2, ML:0.6, UAE:0.2};
+  const DIRECT_SHARE = {SG:0.3, ML:0.2, UAE:0.2};
+  const STAGES = ["繳交文件","雙學歷認證","大使館","Work permit 已核發","已入境"];
+  const PERMIT = 3;
+  const ROUTE = {direct:"直飛", thailand:"泰國過渡"};
 
-  let rawSheetRows = [];
-  let currentRegionFilter = "All";
-  let rosterRegFilter = "All";
-  let rosterStatFilter = "All";
-  let pieChartInstance = null;
-  let barChartInstance = null;
+  let rows = [];
+  let budgetChart = null;
+  const filter = {region:"All", agent:"All", route:"All"};
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const count = fn => rows.filter(fn).length;
+  const pct = (a,b) => b ? (a/b*100).toFixed(1).replace(/\.0$/,"") + "%" : "0%";
+  const usd = v => "$" + Math.round(v||0).toLocaleString();
+  const sum = (list,key) => list.reduce((a,r) => a + (r[key]||0), 0);
 
-  function loadData(){
-    let saved = localStorage.getItem("pmo_sdlc_governance_rows");
-    if(saved){
-      rawSheetRows = JSON.parse(saved);
-      initApp();
-    } else {
-      fetchSheetData();
-    }
+  function parseRegion(v){
+    v = String(v||"").trim().toUpperCase();
+    if(v === "DUBAI" || v === "DXB") return "UAE";
+    if(v === "MY" || v === "MALAYSIA") return "ML";
+    return REGIONS.includes(v) ? v : "";
   }
 
-  function fetchSheetData(){
-    Papa.parse(gsheetCsvUrl, {
-      download: true,
-      header: true,
-      skipEmptyLines: true,
-      complete: function(results) {
-        if(results.data && results.data.length > 0) {
-          rawSheetRows = results.data.map(r => {
-            let cleanObj = {};
-            Object.keys(r).forEach(key => {
-              let cleanKey = key.trim().toLowerCase();
-              if(cleanKey.includes("id")) cleanObj.EmployeeID = r[key];
-              if(cleanKey.includes("name")) cleanObj.EmployeeName = r[key];
-              if(cleanKey.includes("region")) cleanObj.Region = r[key].trim();
-              
-              if(cleanKey.includes("status")){
-                let val = r[key].trim().toUpperCase();
-                if(val.includes("BACKLOG") || val.includes("SETUP") || val.includes("PENDING")) cleanObj.Status = STAGE_ORDER[0];
-                else if(val.includes("DEV") || val.includes("SUBMISSION") || val.includes("COMPLETED")) cleanObj.Status = STAGE_ORDER[1];
-                else if(val.includes("TEST") || val.includes("APPROVAL")) cleanObj.Status = STAGE_ORDER[2];
-                else if(val.includes("PUB") || val.includes("ENTRY")) cleanObj.Status = STAGE_ORDER[3];
-                else cleanObj.Status = STAGE_ORDER[0];
-              }
+  function sheetStage(v){
+    v = String(v||"").toUpperCase();
+    if(v.includes("PUB") || v.includes("ENTRY")) return 3;
+    if(v.includes("TEST") || v.includes("APPROVAL")) return 2;
+    if(v.includes("DEV") || v.includes("SUBMISSION") || v.includes("COMPLETED")) return 1;
+    return 0;
+  }
 
-              if(cleanKey.includes("alloc")) cleanObj.BudgetAllocated = parseFloat(r[key]) || 0;
-              if(cleanKey.includes("spen")) cleanObj.BudgetSpent = parseFloat(r[key]) || 0;
-              if(cleanKey.includes("arriv")) cleanObj.TargetArrivalDate = r[key];
-            });
-            if(!cleanObj.Status) cleanObj.Status = STAGE_ORDER[0];
-            return cleanObj;
-          }).filter(r => r.EmployeeID);
-          
-          saveLocal();
-          initApp();
-        }
+  // 將試算表名單套上規劃比例；試算表若有明確欄位，以試算表為準
+  function applyPlan(data){
+    const list = data.map(r => {
+      const from = parseRegion(r.Region);
+      const dest = parseRegion(r.Destination);
+      const stage = parseInt(r.VisaStage, 10);
+      const agent = String(r.Agent||"").trim().toUpperCase().slice(-1);
+      const route = String(r.Route||"").trim().toLowerCase();
+      return {
+        id:String(r.EmployeeID||"").trim(), name:String(r.EmployeeName||"").trim(), from,
+        region:dest || from || "UAE", destFixed:!!dest,
+        stage:stage >= 1 && stage <= 5 ? stage - 1 : null, rawStage:sheetStage(r.Status),
+        agent:agent === "A" || agent === "B" ? agent : null,
+        route:ROUTE[route] ? route : null,
+        alloc:parseFloat(r.BudgetAllocated)||0, spent:parseFloat(r.BudgetSpent)||0,
+        arrival:String(r.TargetArrivalDate||"").trim()
+      };
+    }).filter(r => r.id);
+
+    const target = {};
+    REGIONS.forEach(k => target[k] = Math.floor(list.length * SHARE[k] + 1e-9));
+    target.UAE += list.length - REGIONS.reduce((a,k) => a + target[k], 0);
+
+    const size = k => list.filter(r => r.region === k).length;
+    REGIONS.forEach(k => {
+      const movable = list.filter(r => r.region === k && !r.destFixed);
+      while(size(k) > target[k] && movable.length){
+        const to = REGIONS.find(x => size(x) < target[x]);
+        if(!to) break;
+        movable.pop().region = to;
       }
+    });
+
+    REGIONS.forEach(k => {
+      const group = list.filter(r => r.region === k);
+      // 原本就屬於該地的人優先，再依編號
+      const ordered = group.filter(r => r.from === k).concat(group.filter(r => r.from !== k));
+      ordered.forEach(r => { if(!r.route && r.stage !== null && r.stage >= PERMIT) r.route = "direct"; });
+      let quota = Math.round(group.length * DIRECT_SHARE[k]) - group.filter(r => r.route === "direct").length;
+      ordered.forEach(r => {
+        if(!r.route) r.route = (quota > 0 && r.stage === null) ? (quota--, "direct") : "thailand";
+        if(r.stage === null) r.stage = r.route === "direct" ? PERMIT : Math.min(r.rawStage, PERMIT - 1);
+      });
+    });
+
+    // 兩間 agent 逐一輪流，各目的地與合計都平均
+    let turn = 0;
+    REGIONS.forEach(k => list.filter(r => r.region === k).forEach(r => { if(!r.agent) r.agent = "AB"[turn++ % 2]; }));
+    return list;
+  }
+
+  function loadData(){
+    try{
+      const saved = JSON.parse(localStorage.getItem(STORE_KEY));
+      if(Array.isArray(saved) && saved.length){ rows = saved; renderAll(); $("syncTime").textContent = "顯示這台瀏覽器儲存的版本"; return; }
+    }catch(e){ /* 儲存內容損壞時改讀試算表 */ }
+    fetchSheet();
+  }
+
+  function fetchSheet(){
+    const fail = () => { $("kpiCountFoot").textContent = "讀不到試算表，請重新整理"; $("syncTime").textContent = "試算表讀取失敗"; };
+    if(!window.Papa){ fail(); return; }
+    Papa.parse(CSV_URL, {
+      download:true, header:true, skipEmptyLines:true, transformHeader:h => h.replace(/^\uFEFF/,"").trim(),
+      complete:res => {
+        const list = applyPlan(res.data || []);
+        if(!list.length){ fail(); return; }
+        rows = list; renderAll();
+        $("syncTime").textContent = "試算表同步：" + new Date().toLocaleString("zh-TW");
+      },
+      error:fail
     });
   }
 
-  function saveLocal(){
-    localStorage.setItem("pmo_sdlc_governance_rows", JSON.stringify(rawSheetRows));
+  function save(){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(rows)); $("syncTime").textContent = "變更已存在這台瀏覽器"; }
+    catch(e){ $("syncTime").textContent = "瀏覽器無法儲存這次變更"; }
   }
 
-  window.resetToSheet = function(){
-    localStorage.removeItem("pmo_sdlc_governance_rows");
-    fetchSheetData();
+  function renderAll(){ renderKpis(); renderOverview(); renderThailand(); renderAssign(); renderBudget(); renderLists(); }
+  function renderLists(){ renderFilters(); renderBoard(); renderRoster(); }
+
+  function renderKpis(){
+    const n = rows.length, th = count(r => r.route === "thailand"), pm = count(r => r.stage >= PERMIT);
+    $("kpiCount").innerHTML = n + "<small>人</small>";
+    $("kpiCountFoot").textContent = REGIONS.map(k => LABEL[k] + " " + count(r => r.region === k)).join(" · ");
+    $("kpiDirect").innerHTML = (n - th) + "<small>人 · " + pct(n - th, n) + "</small>";
+    $("kpiThai").innerHTML = th + "<small>人 · " + pct(th, n) + "</small>";
+    $("kpiPermit").innerHTML = pm + "<small>/ " + n + "</small>";
+    $("kpiPermitFoot").textContent = "還有 " + (n - pm) + " 人辦理中";
   }
 
-  function initApp(){
-    let totalSpent = rawSheetRows.reduce((acc, r) => acc + (r.BudgetSpent || 0), 0);
-    let totalAlloc = rawSheetRows.reduce((acc, r) => acc + (r.BudgetAllocated || 0), 0);
-    let variance = totalAlloc ? Math.round(((totalSpent - totalAlloc) / totalAlloc) * 100) : 0;
+  function renderOverview(){
+    const max = Math.max(1, ...REGIONS.map(k => count(r => r.region === k)));
+    const stats = REGIONS.map(k => {
+      const all = count(r => r.region === k), th = count(r => r.region === k && r.route === "thailand");
+      return {k, all, th, di:all - th};
+    });
+    $("splitBars").innerHTML = stats.map(s => {
+      const seg = (v,cls,name) => v ? `<div class="seg ${cls}" style="flex:${v}" title="${LABEL[s.k]} ${name} ${v} 人（${pct(v,s.all)}）"></div>` : "";
+      return `<div class="split-row"><div class="split-name">${LABEL[s.k]}<small>${s.all} 人</small></div>
+        <div class="split-track"><div class="split-fill" style="width:${s.all/max*100}%">${seg(s.di,"direct","直飛")}${seg(s.th,"thai","泰國過渡")}</div></div>
+        <div class="split-val">直飛 ${s.di} · 泰國 ${s.th}</div></div>`;
+    }).join("");
+    const n = rows.length, th = stats.reduce((a,s) => a + s.th, 0);
+    $("splitTable").innerHTML = stats.map(s => `<tr><td>${LABEL[s.k]}</td><td>${s.all}</td><td>${pct(s.all,n)}</td><td>${s.di}</td><td>${s.th}</td><td>${pct(s.th,s.all)}</td><td>${Math.round((1-DIRECT_SHARE[s.k])*100)}%</td></tr>`).join("")
+      + `<tr class="total"><td>合計</td><td>${n}</td><td>100%</td><td>${n-th}</td><td>${th}</td><td>${pct(th,n)}</td><td>–</td></tr>`;
 
-    document.getElementById("kpiCount").innerHTML = rawSheetRows.length + "<small>pax</small>";
-    document.getElementById("kpiSpent").innerText = "$" + Math.round(totalSpent).toLocaleString() + " (" + (variance > 0 ? "+" + variance : variance) + "%)";
-    document.getElementById("syncTime").innerText = "Governance Synced: " + new Date().toLocaleTimeString();
+    $("flow").innerHTML = STAGES.slice(0,4).map((s,i) => `<li><span class="step">${i+1}</span><strong>${s}</strong><span>${i === PERMIT ? count(r => r.stage >= PERMIT) + " 人已核發" : count(r => r.stage === i) + " 人在此階段"}</span></li>`).join("");
 
-    renderBoard();
-    renderRoster();
-    renderCharts();
+    // 只算月日，6–8 週換算不受年份影響（7–10 月）
+    const day = (m,d,add) => { const x = new Date(2026, m-1, d + add); return (x.getMonth()+1) + "/" + x.getDate(); };
+    $("dateTable").innerHTML = [[7,6],[7,20],[8,3],[8,17],[8,31]].map(([m,d],i) =>
+      `<tr><td>${m}/${d}</td><td>${day(m,d,42)}</td><td>${day(m,d,56)}</td><td>${["可直飛","視進度，備妥泰國方案","泰國過渡","泰國過渡","泰國過渡"][i]}</td></tr>`).join("");
+
+    $("agentTable").innerHTML = ["A","B"].map(a => { const g = rows.filter(r => r.agent === a);
+      return `<tr><td>Agent ${a}</td>${REGIONS.map(k => `<td>${g.filter(r => r.region === k).length}</td>`).join("")}<td>${g.length}</td><td>${g.filter(r => r.stage >= PERMIT).length}</td></tr>`; }).join("");
   }
 
-  window.moveStage = function(employeeId, direction){
-    let idx = rawSheetRows.findIndex(r => r.EmployeeID === employeeId);
-    if(idx === -1) return;
-    let currentStatusIdx = STAGE_ORDER.indexOf(rawSheetRows[idx].Status);
-    if(currentStatusIdx === -1) currentStatusIdx = 0;
-
-    let newIdx = currentStatusIdx + direction;
-    if(newIdx >= 0 && newIdx < STAGE_ORDER.length){
-      rawSheetRows[idx].Status = STAGE_ORDER[newIdx];
-      saveLocal();
-      initApp();
-    }
+  function renderThailand(){
+    const line = (name,g,cls) => `<tr class="${cls}"><td>${name}</td><td>${g.length}</td>${STAGES.map((_,i) => `<td>${g.filter(r => r.stage === i).length}</td>`).join("")}</tr>`;
+    const th = rows.filter(r => r.route === "thailand");
+    $("thaiTable").innerHTML = REGIONS.map(k => line(LABEL[k], th.filter(r => r.region === k), "")).join("") + line("合計", th, "total");
   }
 
-  window.openEditModal = function(employeeId){
-    let r = rawSheetRows.find(item => item.EmployeeID === employeeId);
-    if(!r) return;
-
-    document.getElementById("editId").value = r.EmployeeID;
-    document.getElementById("editName").value = r.EmployeeName || "";
-    document.getElementById("editRegion").value = r.Region || "SG";
-    document.getElementById("editStatus").value = r.Status || STAGE_ORDER[0];
-    document.getElementById("editSpent").value = r.BudgetSpent || 0;
-    document.getElementById("editAlloc").value = r.BudgetAllocated || 0;
-    document.getElementById("editArrival").value = r.TargetArrivalDate || "";
-
-    document.getElementById("editModal").style.display = "flex";
+  function renderAssign(){
+    const moved = rows.filter(r => r.from && r.from !== r.region);
+    $("assignNotes").innerHTML = [
+      `<li><b>改派目的地 ${moved.length} 人：</b>${moved.length ? moved.map(r => `${esc(r.id)}（${LABEL[r.from]} → ${LABEL[r.region]}）`).join("、") : "無"}</li>`,
+      "<li><b>直飛名單：</b>各目的地依編號由前往後取，直到達到規劃人數。</li>",
+      "<li><b>工簽階段：</b>直飛的人列為已核發；其他人沿用試算表狀態，最高列到大使館。</li>",
+      "<li><b>Agent：</b>兩間輪流分派，名稱暫用 A、B。</li>"
+    ].join("");
   }
 
-  window.closeModal = function(){
-    document.getElementById("editModal").style.display = "none";
+  function renderBudget(){
+    const data = REGIONS.map(k => { const g = rows.filter(r => r.region === k); return {k, alloc:sum(g,"alloc"), spent:sum(g,"spent")}; });
+    const A = sum(rows,"alloc"), S = sum(rows,"spent");
+    $("budgetSub").textContent = `已支出 ${usd(S)}，占總預算 ${usd(A)} 的 ${pct(S,A)}。`;
+    $("budgetTable").innerHTML = data.map(d => `<tr><td>${LABEL[d.k]}</td><td>${usd(d.alloc)}</td><td>${usd(d.spent)}</td><td>${pct(d.spent,d.alloc)}</td></tr>`).join("")
+      + `<tr class="total"><td>合計</td><td>${usd(A)}</td><td>${usd(S)}</td><td>${pct(S,A)}</td></tr>`;
+    if(budgetChart){ budgetChart.destroy(); budgetChart = null; }
+    if(!window.Chart || !$("panel-analytics").classList.contains("active")) return;
+    const base = {borderRadius:4, maxBarThickness:36};
+    budgetChart = new Chart($("budgetBarChart"), {
+      type:"bar",
+      data:{ labels:REGIONS.map(k => LABEL[k]), datasets:[
+        {...base, label:"預算", data:data.map(d => d.alloc), backgroundColor:"#5E7284"},
+        {...base, label:"已支出", data:data.map(d => d.spent), backgroundColor:"#3987e5"} ]},
+      options:{ responsive:true, maintainAspectRatio:false,
+        scales:{ x:{ticks:{color:"#93A7B8"},grid:{display:false}}, y:{beginAtZero:true,ticks:{color:"#93A7B8",callback:usd},grid:{color:"#20313f"}} },
+        plugins:{ legend:{position:"bottom",labels:{color:"#93A7B8"}}, tooltip:{callbacks:{label:c => c.dataset.label + " " + usd(c.raw)}} } }
+    });
   }
 
-  window.saveModal = function(){
-    let id = document.getElementById("editId").value;
-    let r = rawSheetRows.find(item => item.EmployeeID === id);
-    if(r){
-      r.EmployeeName = document.getElementById("editName").value;
-      r.Region = document.getElementById("editRegion").value;
-      r.Status = document.getElementById("editStatus").value;
-      r.BudgetSpent = parseFloat(document.getElementById("editSpent").value) || 0;
-      r.BudgetAllocated = parseFloat(document.getElementById("editAlloc").value) || 0;
-      r.TargetArrivalDate = document.getElementById("editArrival").value;
-
-      saveLocal();
-      closeModal();
-      initApp();
-    }
+  const OPTIONS = {
+    region:[["All","全部目的地"],["SG","SG"],["ML","ML"],["UAE","Dubai"]],
+    agent:[["All","全部 Agent"],["A","Agent A"],["B","Agent B"]],
+    route:[["All","全部路線"],["direct","直飛"],["thailand","泰國過渡"]]
+  };
+  function renderFilters(){
+    document.querySelectorAll("[data-filter]").forEach(box => {
+      const f = box.dataset.filter;
+      box.innerHTML = OPTIONS[f].map(([v,t]) => `<button data-value="${v}" aria-pressed="${filter[f] === v}" class="${filter[f] === v ? "active" : ""}">${t}</button>`).join("");
+    });
   }
-
-  document.getElementById("regionFilter").addEventListener("click", function(e){
-    if(e.target.tagName === "BUTTON"){
-      document.querySelectorAll("#regionFilter button").forEach(b => b.classList.remove("active"));
-      e.target.classList.add("active");
-      currentRegionFilter = e.target.dataset.region;
-      renderBoard();
-    }
-  });
-
-  document.getElementById("rosterRegionFilter").addEventListener("click", function(e){
-    if(e.target.tagName === "BUTTON"){
-      document.querySelectorAll("#rosterRegionFilter button").forEach(b => b.classList.remove("active"));
-      e.target.classList.add("active");
-      rosterRegFilter = e.target.dataset.reg;
-      renderRoster();
-    }
-  });
-
-  document.getElementById("rosterStatusFilter").addEventListener("click", function(e){
-    if(e.target.tagName === "BUTTON"){
-      document.querySelectorAll("#rosterStatusFilter button").forEach(b => b.classList.remove("active"));
-      e.target.classList.add("active");
-      rosterStatFilter = e.target.dataset.stat;
-      renderRoster();
-    }
-  });
-
-  document.getElementById("rosterSearch").addEventListener("input", renderRoster);
+  const visible = () => rows.filter(r => ["region","agent","route"].every(f => filter[f] === "All" || r[f] === filter[f]));
+  const routeText = r => r.route === "direct" ? "直飛 " + LABEL[r.region] : r.stage === 4 ? "已由泰國入境" : r.stage === PERMIT ? "由泰國飛 " + LABEL[r.region] : "泰國過渡";
+  const routeChip = r => `<span class="route-chip"><i class="sw ${r.route === "direct" ? "direct" : "thai"}"></i>${routeText(r)}</span>`;
 
   function renderBoard(){
-    const board = document.getElementById("dynamicBoard");
-    board.innerHTML = STAGE_ORDER.map(status => {
-      const filtered = rawSheetRows.filter(r => (currentRegionFilter === "All" || r.Region === currentRegionFilter) && r.Status === status);
-      
-      const cardsHtml = filtered.length ? filtered.map(r => {
-        let pct = r.BudgetAllocated ? Math.round((r.BudgetSpent / r.BudgetAllocated) * 100) : 0;
-        return `
-          <div class="card status-on-track">
-            <div class="card-top">
-              <span class="region-pill ${r.Region}">${r.Region}</span>
-              <span style="font-weight:700;font-size:12px;color:var(--text-muted);">${r.EmployeeID}</span>
-            </div>
-            <div class="card-title">${r.EmployeeName}</div>
-            <div class="card-budget-row"><span>$${r.BudgetSpent?.toLocaleString()} / $${r.BudgetAllocated?.toLocaleString()}</span><span>${pct}%</span></div>
-            <div class="mini-bar-track"><div class="mini-bar-fill" style="width:${Math.min(pct, 100)}%;"></div></div>
-            <div class="card-deadline">
-              <span>Target: ${r.TargetArrivalDate || 'N/A'}</span>
-              <span class="status-chip">Gated</span>
-            </div>
-            <div class="card-actions">
-              <button onclick="moveStage('${r.EmployeeID}', -1)">◀ Prev</button>
-              <button onclick="openEditModal('${r.EmployeeID}')">✏️ Edit</button>
-              <button onclick="moveStage('${r.EmployeeID}', 1)">Next ▶</button>
-            </div>
-          </div>
-        `;
-      }).join('') : '<div class="column-empty">No active items</div>';
-
-      return `
-        <div class="column">
-          <div class="column-head">
-            <div><div class="column-title">${status}</div><div class="column-count">${filtered.length} items</div></div>
-          </div>
-          <div class="column-body">${cardsHtml}</div>
-        </div>
-      `;
-    }).join('');
+    const list = visible();
+    const scroll = [...document.querySelectorAll("#dynamicBoard .column-body")].map(c => c.scrollTop);
+    $("dynamicBoard").innerHTML = STAGES.map((name,i) => {
+      const g = list.filter(r => r.stage === i);
+      return `<div class="column"><div class="column-head"><div class="column-title">${i+1} ${name}</div><div class="column-count">${g.length} 人</div></div>
+        <div class="column-body">${g.map(r => `<div class="card">
+          <div class="card-top"><span class="region-pill ${r.region}">${LABEL[r.region]}</span><span class="card-id">${esc(r.id)}</span></div>
+          <div class="card-title">${esc(r.name)}</div>
+          <div class="card-deadline"><span>Agent ${r.agent}</span>${routeChip(r)}</div>
+          <div class="card-actions" data-id="${esc(r.id)}"><button data-act="prev" ${i === 0 ? "disabled" : ""}>上一步</button><button data-act="edit">編輯</button><button data-act="next" ${i === 4 ? "disabled" : ""}>下一步</button></div>
+        </div>`).join("") || '<div class="column-empty">沒有人員</div>'}</div></div>`;
+    }).join("");
+    document.querySelectorAll("#dynamicBoard .column-body").forEach((c,i) => c.scrollTop = scroll[i] || 0);
   }
 
   function renderRoster(){
-    const container = document.getElementById("rosterContent");
-    const searchQuery = document.getElementById("rosterSearch").value.toLowerCase();
-
-    let filtered = rawSheetRows.filter(p => {
-      let matchReg = (rosterRegFilter === "All" || p.Region === rosterRegFilter);
-      let matchStat = (rosterStatFilter === "All" || p.Status === rosterStatFilter);
-      let matchSearch = (p.EmployeeName?.toLowerCase().includes(searchQuery) || p.EmployeeID?.toLowerCase().includes(searchQuery));
-      return matchReg && matchStat && matchSearch;
-    });
-
-    let statusesToGroup = rosterStatFilter === "All" ? STAGE_ORDER : [rosterStatFilter];
-
-    container.innerHTML = statusesToGroup.map(status => {
-      let groupPeople = filtered.filter(p => p.Status === status);
-      if(groupPeople.length === 0) return '';
-
-      let rows = groupPeople.map(p => `
-        <tr>
-          <td><strong>${p.EmployeeID}</strong></td>
-          <td>${p.EmployeeName}</td>
-          <td><span class="region-pill ${p.Region}">${p.Region}</span></td>
-          <td><div style="background:var(--border-soft);border-radius:99px;width:100px;height:6px;overflow:hidden;"><div style="background:var(--green);width:75%;height:100%;"></div></div></td>
-          <td>$${p.BudgetSpent?.toLocaleString()} / $${p.BudgetAllocated?.toLocaleString()}</td>
-          <td>${p.TargetArrivalDate}</td>
-        </tr>
-      `).join('');
-
-      return `
-        <div class="roster-section">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <h3 style="font-size:16px;font-weight:700;">${status}</h3>
-            <span style="font-size:12px;color:var(--text-muted);">${groupPeople.length} resources</span>
-          </div>
-          <table class="roster-table">
-            <thead>
-              <tr><th>ID</th><th>Name</th><th>Region</th><th>SDLC Governance</th><th>Budget</th><th>Target Date</th></tr>
-            </thead>
-            <tbody>${rows}</tbody>
-          </table>
-        </div>
-      `;
-    }).join('') || '<p style="color:var(--text-muted);text-align:center;padding:20px;">No matching records found.</p>';
+    const q = $("rosterSearch").value.trim().toLowerCase();
+    const list = visible().filter(r => (r.name + " " + r.id).toLowerCase().includes(q));
+    $("rosterCount").textContent = `顯示 ${list.length} / ${rows.length} 人`;
+    $("rosterBody").innerHTML = list.map(r => `<tr>
+      <td><strong>${esc(r.id)}</strong></td><td>${esc(r.name)}</td>
+      <td><span class="region-pill ${r.region}">${LABEL[r.region]}</span>${r.from && r.from !== r.region ? `<small class="moved">原 ${LABEL[r.from]}</small>` : ""}</td>
+      <td>${r.agent}</td><td>${r.stage+1} ${STAGES[r.stage]}</td><td>${routeChip(r)}</td><td>${esc(r.arrival)}</td>
+      <td>${usd(r.spent)} / ${usd(r.alloc)}</td><td data-id="${esc(r.id)}"><button class="ghost" data-act="edit">編輯</button></td></tr>`).join("")
+      || '<tr><td colspan="9">找不到符合的人員</td></tr>';
   }
 
-  function renderCharts(){
-    let sg = rawSheetRows.filter(r => r.Region === 'SG').length;
-    let ml = rawSheetRows.filter(r => r.Region === 'ML').length;
-    let uae = rawSheetRows.filter(r => r.Region === 'UAE').length;
-
-    if(pieChartInstance) pieChartInstance.destroy();
-    pieChartInstance = new Chart(document.getElementById("headcountPieChart").getContext("2d"), {
-      type: 'doughnut',
-      data: {
-        labels: ['SG', 'ML', 'UAE'],
-        datasets: [{ data: [sg, ml, uae], backgroundColor: ['#3DDC8C', '#F2B84B', '#C98A3A'], borderWidth: 0 }]
-      },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#93A7B8' } } } }
-    });
-
-    let sgSpent = rawSheetRows.filter(r=>r.Region==='SG').reduce((a,b)=>a+(b.BudgetSpent||0),0);
-    let mlSpent = rawSheetRows.filter(r=>r.Region==='ML').reduce((a,b)=>a+(b.BudgetSpent||0),0);
-    let uaeSpent = rawSheetRows.filter(r=>r.Region==='UAE').reduce((a,b)=>a+(b.BudgetSpent||0),0);
-
-    if(barChartInstance) barChartInstance.destroy();
-    barChartInstance = new Chart(document.getElementById("budgetBarChart").getContext("2d"), {
-      type: 'bar',
-      data: {
-        labels: ['SG', 'ML', 'UAE'],
-        datasets: [{ label: 'Spent (USD)', data: [sgSpent, mlSpent, uaeSpent], backgroundColor: ['#256ABF', '#C25124', '#009300'] }]
-      },
-      options: { responsive: true, maintainAspectRatio: false, scales: { x: { ticks: { color: '#93A7B8' } }, y: { ticks: { color: '#93A7B8' } } }, plugins: { legend: { display: false } } }
-    });
+  function openEdit(r){
+    $("editId").value = r.id; $("editName").value = r.name; $("editRegion").value = r.region; $("editAgent").value = r.agent;
+    $("editStage").value = r.stage; $("editRoute").value = r.route; $("editSpent").value = r.spent; $("editAlloc").value = r.alloc; $("editArrival").value = r.arrival;
+    $("editError").textContent = ""; $("editModal").style.display = "flex"; $("editName").focus();
   }
+  function closeEdit(){ $("editModal").style.display = "none"; }
 
-  document.querySelectorAll(".tabbtn").forEach(btn => {
-    btn.addEventListener("click", function(){
-      document.querySelectorAll(".tabbtn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".tabpanel").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
-      if(btn.dataset.tab === "analytics") {
-        setTimeout(renderCharts, 50);
-      }
-    });
+  document.addEventListener("click", e => {
+    const fb = e.target.closest("[data-filter] button");
+    if(fb){ filter[fb.parentElement.dataset.filter] = fb.dataset.value; renderLists(); return; }
+    const act = e.target.closest("[data-act]");
+    if(!act) return;
+    const r = rows.find(x => x.id === act.closest("[data-id]").dataset.id);
+    if(!r) return;
+    if(act.dataset.act === "edit"){ openEdit(r); return; }
+    const next = r.stage + (act.dataset.act === "next" ? 1 : -1);
+    if(next < 0 || next > 4) return;
+    // 直飛的前提是已有 permit；退回前面階段就改走泰國
+    if(next < PERMIT) r.route = "thailand";
+    r.stage = next; save(); renderAll();
   });
 
+  $("saveEdit").addEventListener("click", () => {
+    const r = rows.find(x => x.id === $("editId").value);
+    if(!r) return;
+    const stage = Number($("editStage").value), route = $("editRoute").value;
+    if(route === "direct" && stage < PERMIT){ $("editError").textContent = "還沒拿到 work permit，不能選直飛。"; return; }
+    Object.assign(r, {name:$("editName").value.trim(), region:$("editRegion").value, agent:$("editAgent").value, stage, route,
+      spent:parseFloat($("editSpent").value)||0, alloc:parseFloat($("editAlloc").value)||0, arrival:$("editArrival").value.trim()});
+    save(); closeEdit(); renderAll();
+  });
+  $("cancelEdit").addEventListener("click", closeEdit);
+  document.addEventListener("keydown", e => { if(e.key === "Escape") closeEdit(); });
+  $("resetBtn").addEventListener("click", () => {
+    if(!confirm("清除這台瀏覽器上的所有變更，重新讀取試算表？")) return;
+    try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+    fetchSheet();
+  });
+  $("rosterSearch").addEventListener("input", renderRoster);
+  $("editStage").innerHTML = STAGES.map((s,i) => `<option value="${i}">${i+1} ${s}</option>`).join("");
+
+  document.querySelectorAll(".tabbtn").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll(".tabbtn,.tabpanel").forEach(x => x.classList.remove("active"));
+    btn.classList.add("active"); $("panel-" + btn.dataset.tab).classList.add("active");
+    if(btn.dataset.tab === "analytics") renderBudget();
+  }));
+
+  renderFilters();
   loadData();
 })();
 </script>
