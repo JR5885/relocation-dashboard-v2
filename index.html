@@ -150,8 +150,7 @@
   .ceo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
   .ceo-item{background:var(--surface-raised);border-radius:9px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--text-muted);}
   .ceo-item strong{font-family:"Big Shoulders Display",sans-serif;font-size:44px;line-height:1;color:var(--text);} .ceo-item small{font-size:15px;margin-left:6px;color:var(--text-muted);}
-  .cost-inputs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
-  @media (max-width:820px){.ceo-grid{grid-template-columns:1fr;} .cost-inputs{grid-template-columns:1fr 1fr;} .two-col,.fork{grid-template-columns:1fr;} .flow{grid-template-columns:1fr 1fr;} .split-row{grid-template-columns:64px 1fr;} .split-val{grid-column:2;margin-top:-8px;} .wrap{padding:20px 14px 48px;}}
+  @media (max-width:820px){.ceo-grid{grid-template-columns:1fr;} .two-col,.fork{grid-template-columns:1fr;} .flow{grid-template-columns:1fr 1fr;} .split-row{grid-template-columns:64px 1fr;} .split-val{grid-column:2;margin-top:-8px;} .wrap{padding:20px 14px 48px;}}
 </style>
 </head>
 <body>
@@ -257,7 +256,7 @@
         <li><b>身分與活動：</b>請 agent 確認入境事由，以及團建期間能否遠端工作。</li>
         <li><b>證件正本：</b>大使館階段若需要護照正本，先確認人在泰國時怎麼送件。</li>
         <li><b>入境簽證：</b>確認 permit 下發後，能否從泰國直接辦理入境 SG、ML、Dubai。</li>
-        <li><b>費用：</b>泰國機票、住宿與團建不在現有預算內，另外編列，見「預算」頁。</li>
+        <li><b>費用：</b>機票由公司另編預算，住宿由員工自付，見「預算」頁。</li>
       </ul>
     </div>
   </section>
@@ -295,17 +294,16 @@
   <section class="tabpanel" id="panel-analytics">
     <div class="panel-card">
       <h2>泰國過渡預算（另外編列）</h2>
-      <p class="sub">不在現有預算內。填入每人單價後，會依各地過渡人數自動計算；數字只存在這台瀏覽器。</p>
-      <div class="cost-inputs" id="costInputs">
-        <div class="form-group"><label for="costFlight">機票，每人（USD）</label><input type="number" min="0" id="costFlight" placeholder="待填"></div>
-        <div class="form-group"><label for="costHotel">住宿，每人每晚（USD）</label><input type="number" min="0" id="costHotel" placeholder="待填"></div>
-        <div class="form-group"><label for="costNights">停留晚數</label><input type="number" min="0" id="costNights" placeholder="待填"></div>
-        <div class="form-group"><label for="costTeam">團建，每人（USD）</label><input type="number" min="0" id="costTeam" placeholder="待填"></div>
-      </div>
+      <p class="sub" id="thaiCostSub"></p>
       <div class="table-scroll"><table class="roster-table num-table">
-        <thead><tr><th>目的地</th><th>過渡人數</th><th>機票</th><th>住宿</th><th>團建</th><th>小計</th></tr></thead>
+        <thead><tr><th>目的地</th><th>過渡人數</th><th>預估總週數</th><th>機票（公司付）</th><th>住宿（員工自付）</th></tr></thead>
         <tbody id="thaiCostTable"></tbody>
       </table></div>
+      <div class="table-scroll"><table class="roster-table num-table">
+        <thead><tr><th>目前工簽階段</th><th>過渡人數</th><th>預估停留</th><th>每人自付住宿</th></tr></thead>
+        <tbody id="thaiWeekTable"></tbody>
+      </table></div>
+      <p class="note">週數為依工簽階段的預估，會隨看板更新。機票只含北京、上海、杭州飛曼谷單程，不含曼谷飛往目的地；團建活動費尚未提供，未列入。</p>
     </div>
     <div class="panel-card">
       <h2>現有預算與實際支出</h2>
@@ -497,21 +495,22 @@
       const all = count(r => r.region === k), t = count(r => r.region === k && r.route === "thailand");
       return `<div class="ceo-item"><span>前往 ${LABEL[k]}</span><strong>${t}<small>人去泰國</small></strong><span>${LABEL[k]} 共 ${all} 人，過渡占 ${pct(t,all)}</span></div>`;
     }).join("");
-    $("ceoNote").textContent = `其餘 ${n - th} 人已有 work permit，直飛目的地。泰國的機票、住宿與團建不在現有預算內，需另外編列。`;
+    const c = thaiCost(rows);
+    $("ceoNote").textContent = `其餘 ${n - th} 人已有 work permit，直飛目的地。泰國過渡需另編公司預算 ${usd(c.flight)}（飛曼谷機票）；住宿預估 ${usd(c.hotel)}，由員工自付。`;
   }
 
-  const COST_KEY = "pmo_relocation_thai_cost_v1";
-  const COST_IDS = ["costFlight","costHotel","costNights","costTeam"];
+  // 泰國過渡費用（USD）；停留週數依工簽階段預估
+  const FLIGHT = 200, HOTEL_WEEK = 250, STAY_WEEKS = [6,4,2,1,1];
+  function thaiCost(list){
+    const g = list.filter(r => r.route === "thailand"), weeks = g.reduce((a,r) => a + STAY_WEEKS[r.stage], 0);
+    return {people:g.length, weeks, flight:g.length * FLIGHT, hotel:weeks * HOTEL_WEEK};
+  }
   function renderThaiCost(){
-    const [flight,hotel,nights,team] = COST_IDS.map(id => { const v = $(id).value; return v === "" || Number(v) < 0 ? null : Number(v); });
-    const show = v => v === null ? "待填" : usd(v);
-    const line = (name,t,cls) => {
-      const parts = [flight === null ? null : flight*t, hotel === null || nights === null ? null : hotel*nights*t, team === null ? null : team*t];
-      const total = parts.includes(null) ? null : parts.reduce((a,b) => a + b, 0);
-      return `<tr class="${cls}"><td>${name}</td><td>${t}</td>${parts.concat(total).map(v => `<td>${show(v)}</td>`).join("")}</tr>`;
-    };
-    $("thaiCostTable").innerHTML = REGIONS.map(k => line(LABEL[k], count(r => r.region === k && r.route === "thailand"), "")).join("")
-      + line("合計", count(r => r.route === "thailand"), "total");
+    const line = (name,c,cls) => `<tr class="${cls}"><td>${name}</td><td>${c.people}</td><td>${c.weeks}</td><td>${usd(c.flight)}</td><td>${usd(c.hotel)}</td></tr>`;
+    const all = thaiCost(rows);
+    $("thaiCostSub").textContent = `公司負擔機票 ${usd(all.flight)}（每人 ${usd(FLIGHT)}），不在現有預算內。住宿每人每週 ${usd(HOTEL_WEEK)}，由員工自付。`;
+    $("thaiCostTable").innerHTML = REGIONS.map(k => line(LABEL[k], thaiCost(rows.filter(r => r.region === k)), "")).join("") + line("合計", all, "total");
+    $("thaiWeekTable").innerHTML = STAGES.slice(0,4).map((name,i) => `<tr><td>${name}</td><td>${count(r => r.route === "thailand" && r.stage === i)}</td><td>${STAY_WEEKS[i]} 週</td><td>${usd(STAY_WEEKS[i] * HOTEL_WEEK)}</td></tr>`).join("");
   }
 
   function renderOverview(){
@@ -666,12 +665,6 @@
     btn.classList.add("active"); $("panel-" + btn.dataset.tab).classList.add("active");
     if(btn.dataset.tab === "analytics") renderBudget();
   }));
-
-  try{ const c = JSON.parse(localStorage.getItem(COST_KEY)) || {}; COST_IDS.forEach(id => $(id).value = c[id] ?? ""); }catch(e){}
-  $("costInputs").addEventListener("input", () => {
-    try{ localStorage.setItem(COST_KEY, JSON.stringify(Object.fromEntries(COST_IDS.map(id => [id, $(id).value])))); }catch(e){}
-    renderThaiCost();
-  });
 
   renderFilters();
   loadData();
